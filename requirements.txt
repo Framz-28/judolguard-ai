@@ -1,0 +1,7 @@
+streamlit
+scikit-learn
+numpy
+pandas
+joblib
+pillow
+rapidocr-onnxruntime
