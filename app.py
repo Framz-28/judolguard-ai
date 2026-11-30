@@ -780,6 +780,6 @@ with menu4:
 st.markdown("""
 <div class="footer-credit">
     <b>JUDOLGUARD AI — SISTEM TEMU KEMBALI INFORMASI</b><br>
-    Dikembangkan oleh Muhammad Edric Faustadanendra • Pendidikan Informatika • Universitas Trunojoyo Madura
+    Dikembangkan oleh Muhammad Edric Faustadanendra & Tsaqif Ahsanudiin • Pendidikan Informatika • Universitas Trunojoyo Madura
 </div>
 """, unsafe_allow_html=True)
