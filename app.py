@@ -380,6 +380,27 @@ st.markdown(f"""
         padding-top: 1.1rem;
         border-top: 1px solid {card_border};
     }}
+    /* Sembunyikan seluruh toolbar, header, footer, dan watermark Streamlit Cloud */
+    #MainMenu, footer, header,
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
+    [data-testid="manage-app-button"],
+    .viewerBadge_container__r5tak,
+    .viewerBadge_link__qRIco,
+    ._profileContainer_gzau3_53,
+    iframe[title="streamlit_badge"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* Kurangi padding atas agar menyatu rapi seperti aplikasi native */
+    .block-container {
+        padding-top: 1.2rem !important;
+        padding-bottom: 1.5rem !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
