@@ -46,7 +46,7 @@ with top_col2:
 is_dark = st.session_state.theme_mode == "Dark"
 
 # ==============================================================================
-# 3. DYNAMIC CSS ENGINE (DARK & WHITE GRADIENT + EFEK INTERAKTIF + ANIMASI)
+# 3. DYNAMIC CSS ENGINE (DARK & WHITE GRADIENT + EFEK + ANTI-WATERMARK)
 # ==============================================================================
 if is_dark:
     bg_app = "radial-gradient(circle at 15% 10%, #172554 0%, #090D16 45%, #030508 100%)"
@@ -92,7 +92,26 @@ st.markdown(f"""
         transition: background 0.4s ease, color 0.3s ease;
     }}
 
-    #MainMenu, footer, header {{visibility: hidden;}}
+    /* Sembunyikan seluruh toolbar, header, footer, dan watermark Streamlit */
+    #MainMenu, footer, header,
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
+    [data-testid="manage-app-button"],
+    .viewerBadge_container__r5tak,
+    .viewerBadge_link__qRIco,
+    ._profileContainer_gzau3_53,
+    iframe[title="streamlit_badge"] {{
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }}
+
+    .block-container {{
+        padding-top: 1.2rem !important;
+        padding-bottom: 1.5rem !important;
+    }}
 
     @keyframes fadeSlideUp {{
         0% {{ opacity: 0; transform: translateY(14px) scale(0.985); }}
@@ -380,27 +399,6 @@ st.markdown(f"""
         padding-top: 1.1rem;
         border-top: 1px solid {card_border};
     }}
-    /* Sembunyikan seluruh toolbar, header, footer, dan watermark Streamlit Cloud */
-    #MainMenu, footer, header,
-    [data-testid="stToolbar"],
-    [data-testid="stDecoration"],
-    [data-testid="stStatusWidget"],
-    [data-testid="manage-app-button"],
-    .viewerBadge_container__r5tak,
-    .viewerBadge_link__qRIco,
-    ._profileContainer_gzau3_53,
-    iframe[title="streamlit_badge"] {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-    }
-
-    /* Kurangi padding atas agar menyatu rapi seperti aplikasi native */
-    .block-container {
-        padding-top: 1.2rem !important;
-        padding-bottom: 1.5rem !important;
-    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -504,7 +502,6 @@ def render_hasil_komparasi(hasil, sumber="Input Teks"):
 
     col1, col2 = st.columns(2)
     
-    # Kartu Kiri: Linear SVM
     with col1:
         is_spam_svm = hasil["pred_svm"] == 1
         border_cls = "border-spam" if is_spam_svm else "border-normal"
@@ -526,7 +523,6 @@ def render_hasil_komparasi(hasil, sumber="Input Teks"):
         </div>
         """, unsafe_allow_html=True)
 
-    # Kartu Kanan: Multinomial Naive Bayes
     with col2:
         is_spam_nb = hasil["pred_nb"] == 1
         border_cls_nb = "border-spam" if is_spam_nb else "border-normal"
